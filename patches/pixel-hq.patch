@@ -1,0 +1,89 @@
+diff -ruN -x gpui-kit.d.ts -x herdr.d.ts -x jsconfig.json -x bin -x '.*' a/layouts/pixel-hq.json b/layouts/pixel-hq.json
+--- a/layouts/pixel-hq.json	2026-11-30 23:16:15.216591901 -0800
++++ b/layouts/pixel-hq.json	2026-11-30 23:16:15.673598997 -0800
+@@ -3,7 +3,7 @@
+   "type": "row",
+   "preview": "layouts/pixel-hq.svg",
+   "theme": "pixel-hq",
+-  "toast": "company-toast",
++  "toast": "nordic-toast",
+   "children": [
+     {
+       "id": "sidebar",
+@@ -215,4 +215,4 @@
+     12,
+     16
+   ]
+-}
+\ No newline at end of file
++}
+diff -ruN -x gpui-kit.d.ts -x herdr.d.ts -x jsconfig.json -x bin -x '.*' a/mods/company-agents/main.js b/mods/company-agents/main.js
+--- a/mods/company-agents/main.js	2026-11-30 23:16:15.207969123 -0800
++++ b/mods/company-agents/main.js	2026-11-30 23:03:45.535638275 -0800
+@@ -387,23 +387,25 @@
+     this.lastSetupAntigravityAttempt = 0;
+     this.lastSetupOpenCodeAttempt = 0;
+     this.lastSetupCodexAttempt = 0;
+-    this.setupOpenCode(cx);
+-    // The OpenCode HP plugin (directory package) is auto-discovered by every TUI from the global plugins folder:
+-    // it labels the terminal with the context fill for the desk's HP bar. Same discipline as the status plugin.
+-    this.setupOpenCodeHp(cx);
+-    // Ensure Claude Code and Antigravity statusLine are configured to report context, model, and quota.
+-    this.setupClaude(cx);
+-    this.setupAntigravity(cx);
+-    this.setupCodex(cx);
+-    // Hermes Agent does not report a status either: give every Hermes home (~/.hermes and each profile) this mod's status plugin.
+-    this.setupHermes(cx);
+-    this.announceHermes(cx);
+-    cx.timer.every(5000, (cx) => this.announceHermes(cx));
+-    if (!checking()) cx.spawn(async (cx) => {
+-      await restorePixelHqUpdate(cx);
+-      await checkPixelHqUpdate(true);
+-    });
+-    cx.timer.every(6 * 3600 * 1000, (cx) => checkPixelHqUpdate(true).then(() => cx.notify()).catch(() => {}));
++    // Disabled on install (Rafael, 2026-12-01): no writes to ~/.claude, ~/.codex, ~/.gemini,
++    // ~/.config/opencode or ~/.hermes, and no update checks against GitHub.
++    // this.setupOpenCode(cx);
++    // // The OpenCode HP plugin (directory package) is auto-discovered by every TUI from the global plugins folder:
++    // // it labels the terminal with the context fill for the desk's HP bar. Same discipline as the status plugin.
++    // this.setupOpenCodeHp(cx);
++    // // Ensure Claude Code and Antigravity statusLine are configured to report context, model, and quota.
++    // this.setupClaude(cx);
++    // this.setupAntigravity(cx);
++    // this.setupCodex(cx);
++    // // Hermes Agent does not report a status either: give every Hermes home (~/.hermes and each profile) this mod's status plugin.
++    // this.setupHermes(cx);
++    // this.announceHermes(cx);
++    // cx.timer.every(5000, (cx) => this.announceHermes(cx));
++    // if (!checking()) cx.spawn(async (cx) => {
++    // await restorePixelHqUpdate(cx);
++    // await checkPixelHqUpdate(true);
++    // });
++    // cx.timer.every(6 * 3600 * 1000, (cx) => checkPixelHqUpdate(true).then(() => cx.notify()).catch(() => {}));
+     // Now and then (every 14 to 32 s) one idle pet steps out beside its desk for about 3.6 s, then comes back.
+     this.out = null;
+     this.breakerList = [];
+diff -ruN -x gpui-kit.d.ts -x herdr.d.ts -x jsconfig.json -x bin -x '.*' a/mods/company-music/main.js b/mods/company-music/main.js
+--- a/mods/company-music/main.js	2026-11-30 23:16:15.208637777 -0800
++++ b/mods/company-music/main.js	2026-11-30 23:03:45.626360231 -0800
+@@ -258,7 +258,7 @@
+     this.busy = false;
+     this.depStatus = null;
+     cx.spawn(async (cx) => {
+-      await ensureMusicHotkey(cx);
++      /* disabled on install: keeps keys.json untouched */ void 0;
+     });
+     this.showGuide = false;
+     this.guideTab = window()?.platform === "windows" ? "windows" : window()?.platform === "macos" ? "macos" : "linux";
+diff -ruN -x gpui-kit.d.ts -x herdr.d.ts -x jsconfig.json -x bin -x '.*' a/mods/company-status/main.js b/mods/company-status/main.js
+--- a/mods/company-status/main.js	2026-11-30 23:16:15.209183579 -0800
++++ b/mods/company-status/main.js	2026-11-30 23:03:45.716679576 -0800
+@@ -115,7 +115,7 @@
+     if (checking()) return;
+     this.polling = false;
+     cx.spawn(async (cx) => {
+-      await ensureMusicHotkey(cx);
++      /* disabled on install: keeps keys.json untouched */ void 0;
+     });
+     let prevDisabled = isMusicBoxDisabled();
+     cx.timer.every(500, (cx) => {

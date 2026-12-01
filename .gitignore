@@ -1,0 +1,10 @@
+# Generados por Herdr o por los instaladores dentro de cada mod
+gpui-kit.d.ts
+herdr.d.ts
+jsconfig.json
+bin/
+# Copias y temporales
+*.tgz
+*.tmp
+*.orig
+*.rej

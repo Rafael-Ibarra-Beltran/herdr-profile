@@ -1,0 +1,189 @@
+{
+  "$comment": "Mods y layouts de terceros, fijados a un commit. install.sh los descarga, copia 'copy' (origen en su repo -> destino en ~/.config/herdr-app), aplica patches/<id>.patch si existe y corre su 'installer'. 'provides' son los mods que crea ese installer.",
+  "sources": [
+    {
+      "id": "git-graph",
+      "repo": "https://github.com/rabeeh-ta/herdr-git-graph",
+      "commit": "285dc20788e5e0a0d4383d758bfff80e9286f738",
+      "license": "MIT",
+      "what": "Git Graph (pane, ctrl-alt-l)",
+      "copy": {
+        "mods/git-graph": "mods/git-graph"
+      }
+    },
+    {
+      "id": "reviewer",
+      "repo": "https://github.com/vytasgavelis/herdr-reviewer",
+      "commit": "01e6d108a8fcc6aeaa07df5c068af59bdd642117",
+      "license": "MIT",
+      "what": "Revisión del diff tipo PR (pane, ctrl-alt-r)",
+      "copy": {
+        "mods/reviewer": "mods/reviewer"
+      }
+    },
+    {
+      "id": "space-folders",
+      "repo": "https://github.com/jankeesvw/herdr-space-folders",
+      "commit": "26442c69b23e1c54a8d56b16cf8bb1f10bc63489",
+      "license": "MIT o Apache-2.0",
+      "what": "Carpetas en la lista de spaces",
+      "copy": {
+        "mods/space-folders": "mods/space-folders"
+      }
+    },
+    {
+      "id": "issues",
+      "repo": "https://github.com/jankeesvw/herdr-issues",
+      "commit": "15ffaad00d37efe17ef952109a3198fe299ecb67",
+      "license": "MIT",
+      "what": "Panel de issues de GitHub",
+      "copy": {
+        "mods/issues": "mods/issues"
+      }
+    },
+    {
+      "id": "auto-title",
+      "repo": "https://github.com/kryptamine/herdr-auto-title",
+      "commit": "4a42ea1b8edc2c5e5259089f4ee8a1f11f8a4e37",
+      "release": "v0.26.0",
+      "license": "MIT",
+      "what": "Nombra las pestañas solo (servicio systemd de usuario)",
+      "copy": {
+        "mod/mods/auto-title": "mods/auto-title"
+      },
+      "installer": "auto-title-service"
+    },
+    {
+      "id": "munza",
+      "repo": "https://github.com/munza/herdr-mods",
+      "commit": "35425e69d48523e8d90cfb7611524b0af8827e24",
+      "license": "Apache-2.0",
+      "what": "Better Tabs/Alerts/Changes/Files/Search/Config/Icons/Sidebar, Branch PR y Branch Issue",
+      "copy": {
+        "better-alerts/mods/better-alerts": "mods/better-alerts",
+        "better-changes/mods/better-changes": "mods/better-changes",
+        "better-config/mods/better-config": "mods/better-config",
+        "better-files/mods/better-files": "mods/better-files",
+        "better-icons/mods/better-icons": "mods/better-icons",
+        "better-search/mods/better-search": "mods/better-search",
+        "better-sidebar/mods/better-sidebar": "mods/better-sidebar",
+        "better-tabs/mods/better-tabs": "mods/better-tabs"
+      },
+      "installer": "branch-helpers",
+      "provides": [
+        "branch-pr",
+        "branch-issue"
+      ]
+    },
+    {
+      "id": "github",
+      "repo": "https://github.com/mrolafsson/herdr-github",
+      "commit": "206a3dd922083de6e8edd5cd823518d7f586f47d",
+      "release": "v0.11.0 (el mod descarga su binario al primer uso, con checksum)",
+      "license": "MIT",
+      "what": "Popup de PRs de GitHub (ctrl-alt-p)",
+      "copy": {
+        "app/mods/github": "mods/github"
+      }
+    },
+    {
+      "id": "gitview",
+      "repo": "https://github.com/ChmaraX/herdr-gitview",
+      "commit": "1cb761bc5c649305e5cd66859bb7237ce0dc1854",
+      "release": "v0.6.0",
+      "license": "MIT",
+      "what": "Panel Changes con gitview (instalador oficial, binario de release)",
+      "copy": {},
+      "installer": "gitview",
+      "provides": [
+        "gitview",
+        "gitview-agents",
+        "gitview-ask",
+        "gitview-diff",
+        "gitview-keys",
+        "gitview-mark",
+        "gitview-sidebar",
+        "gitview-tab",
+        "gitview-tracing"
+      ]
+    },
+    {
+      "id": "agenttrail",
+      "repo": "https://github.com/sodiumsun/agenttrail",
+      "commit": "3785d4ea62ca58b9ded853b2e4c3b99f12c02c97",
+      "license": "MIT",
+      "what": "Mapa de agentes (panel)",
+      "copy": {
+        "herdr/agenttrail/mods/agenttrail": "mods/agenttrail"
+      }
+    },
+    {
+      "id": "pixel-hq",
+      "repo": "https://github.com/bnhan2710/pixel-hq",
+      "commit": "7ea57e4df87e496c89dbe337a5bf96021c261de2",
+      "license": "MIT",
+      "what": "Layout alternativo Pixel HQ (parcheado: sin autoconfiguración ni actualizador)",
+      "copy": {
+        "layouts/pixel-hq.json": "layouts/pixel-hq.json",
+        "layouts/pixel-hq.svg": "layouts/pixel-hq.svg",
+        "themes/pixel-hq.json": "themes/pixel-hq.json",
+        "mods/company-agents": "mods/company-agents",
+        "mods/company-brand": "mods/company-brand",
+        "mods/company-hotkeys": "mods/company-hotkeys",
+        "mods/company-music": "mods/company-music",
+        "mods/company-pane": "mods/company-pane",
+        "mods/company-spaces": "mods/company-spaces",
+        "mods/company-status": "mods/company-status",
+        "mods/company-switcher": "mods/company-switcher",
+        "mods/company-tabs": "mods/company-tabs",
+        "mods/company-toast": "mods/company-toast"
+      }
+    },
+    {
+      "id": "traveler",
+      "repo": "https://github.com/franky5440-afk/herdr-traveler",
+      "commit": "c2380297bb42e6ecaa3648dbf1c35cc7ec609868",
+      "license": "Apache-2.0 (código). Su arte PNG no concede derechos: se descarga, no se redistribuye",
+      "what": "Layout alternativo Traveler (sin el panel Inbox, que es solo macOS)",
+      "copy": {
+        "layouts/traveler.json": "layouts/traveler.json",
+        "layouts/traveler.png": "layouts/traveler.png",
+        "themes/traveler-dusk.json": "themes/traveler-dusk.json",
+        "mods/traveler-agents": "mods/traveler-agents",
+        "mods/traveler-chrome": "mods/traveler-chrome",
+        "mods/traveler-spaces": "mods/traveler-spaces",
+        "mods/traveler-tabs": "mods/traveler-tabs"
+      }
+    },
+    {
+      "id": "aurora",
+      "repo": "https://github.com/rbkuhn/herdr-aurora",
+      "commit": "70e1ac94a1c2e9752cc3a996735df2663e0a1074",
+      "license": "Apache-2.0",
+      "what": "Layout alternativo Aurora (sin Inbox; el clic suena solo con sonidos activados)",
+      "copy": {
+        "layouts/aurora.json": "layouts/aurora.json",
+        "layouts/aurora.png": "layouts/aurora.png",
+        "themes/aurora.json": "themes/aurora.json",
+        "mods/aurora-chrome": "mods/aurora-chrome",
+        "mods/aurora-observatory": "mods/aurora-observatory",
+        "mods/aurora-pane": "mods/aurora-pane",
+        "mods/aurora-spaces": "mods/aurora-spaces",
+        "mods/aurora-tabs": "mods/aurora-tabs"
+      }
+    },
+    {
+      "id": "codecraft",
+      "repo": "https://github.com/kevinpardo/world-of-codecraft",
+      "commit": "6c5b65b75eafb78dd906cdccfebabdd262ac9f28",
+      "license": "MIT",
+      "what": "Layout alternativo World of Codecraft",
+      "copy": {
+        "layouts/World-of-Codecraft.json": "layouts/World-of-Codecraft.json",
+        "layouts/World-of-Codecraft.png": "layouts/World-of-Codecraft.png",
+        "themes/World-of-Codecraft.json": "themes/World-of-Codecraft.json",
+        "mods/world-of-codecraft": "mods/world-of-codecraft"
+      }
+    }
+  ]
+}

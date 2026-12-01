@@ -1,0 +1,21 @@
+{
+  "place": "none",
+  "title": "Proyectos",
+  "overlay": {
+    "kind": "popup",
+    "at": "top",
+    "offset": 40,
+    "width": 620,
+    "height": 0.7
+  },
+  "palette": [
+    {
+      "title": "Abrir proyecto…",
+      "command": "mod.open",
+      "args": {
+        "name": "projects"
+      },
+      "words": "project space proyecto"
+    }
+  ]
+}

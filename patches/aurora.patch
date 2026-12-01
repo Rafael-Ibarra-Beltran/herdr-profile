@@ -1,0 +1,49 @@
+diff -ruN -x gpui-kit.d.ts -x herdr.d.ts -x jsconfig.json -x bin -x '.*' a/layouts/aurora.json b/layouts/aurora.json
+--- a/layouts/aurora.json	2026-11-30 23:16:19.654660813 -0800
++++ b/layouts/aurora.json	2026-11-30 23:16:19.890664477 -0800
+@@ -149,13 +149,6 @@
+                       "content": {
+                         "mod": "changes"
+                       }
+-                    },
+-                    {
+-                      "id": "inbox",
+-                      "type": "block",
+-                      "content": {
+-                        "mod": "inbox"
+-                      }
+                     }
+                   ]
+                 }
+@@ -215,5 +208,6 @@
+   "theme": "aurora",
+   "terminal_opacity": 0.55,
+   "ui_font": "Outfit",
+-  "preview": "layouts/aurora.png"
++  "preview": "layouts/aurora.png",
++  "toast": "nordic-toast"
+ }
+diff -ruN -x gpui-kit.d.ts -x herdr.d.ts -x jsconfig.json -x bin -x '.*' a/mods/aurora-observatory/main.js b/mods/aurora-observatory/main.js
+--- a/mods/aurora-observatory/main.js	2026-11-30 23:16:19.647732196 -0800
++++ b/mods/aurora-observatory/main.js	2026-11-30 23:03:45.980465223 -0800
+@@ -174,7 +174,7 @@
+       .cursor_pointer()
+       .hover((s) => s.bg("#172146ec"))
+       .on_click(() => {
+-        playSound(TICK);
++        if (settings()?.sounds?.enabled !== false) playSound(TICK);
+         run("agent.focus", { terminal: a.address });
+       })
+       // The state glow: a bar down the left edge, breathing while working or blocked.
+diff -ruN -x gpui-kit.d.ts -x herdr.d.ts -x jsconfig.json -x bin -x '.*' a/mods/aurora-tabs/main.js b/mods/aurora-tabs/main.js
+--- a/mods/aurora-tabs/main.js	2026-11-30 23:16:19.649443862 -0800
++++ b/mods/aurora-tabs/main.js	2026-11-30 23:06:40.009542073 -0800
+@@ -102,7 +102,7 @@
+       .child(button("tab-new", "+", () => openOverlay({ mod: "new-menu", kind: "popup", width: 250, height: 512 })))
+       .when(enabled.includes("files"), el => el.child(panelButton("files", "Files", "mods/aurora-chrome/files.svg")))
+       .when(enabled.includes("changes"), el => el.child(panelButton("changes", "Changes", "mods/aurora-chrome/git-compare.svg")))
+-      .child(panelButton("inbox", "Inbox", "mods/aurora-chrome/archive.svg"))
++      // Inbox panel left out on this install (its mod is macOS-only).
+       .when(w?.buttons, el => el.child(button("minimize", w.platform === "windows" ? svg("mods/aurora-tabs/win-min.svg").size(16) : "−", () => run("window.minimize")))
+         .child(button("maximize", w.platform === "windows" ? svg(`mods/aurora-tabs/${w.maximized ? "win-restore" : "win-max"}.svg`).size(16) : "□", () => run("window.maximize")))
+         .child(button("close-window", w.platform === "windows" ? svg("mods/aurora-tabs/win-close.svg").size(16) : svg("mods/pane/close.svg").size(13), () => run("window.close"))));

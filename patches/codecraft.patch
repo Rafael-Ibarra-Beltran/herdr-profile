@@ -1,0 +1,13 @@
+diff -ruN -x gpui-kit.d.ts -x herdr.d.ts -x jsconfig.json -x bin -x '.*' a/layouts/World-of-Codecraft.json b/layouts/World-of-Codecraft.json
+--- a/layouts/World-of-Codecraft.json	2026-11-30 23:16:24.186731175 -0800
++++ b/layouts/World-of-Codecraft.json	2026-11-30 23:16:24.408734621 -0800
+@@ -230,5 +230,6 @@
+       },
+       "background": "#120c0e"
+     }
+-  ]
+-}
+\ No newline at end of file
++  ],
++  "toast": "nordic-toast"
++}

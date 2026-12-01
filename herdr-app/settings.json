@@ -1,0 +1,20 @@
+{
+  "zoom": 1,
+  "sounds": {
+    "enabled": false
+  },
+  "font_ligatures": true,
+  "terminal_line_height": 1,
+  "terminal_cell_width": 1,
+  "terminal_scroll_speed": 1,
+  "minimum_contrast": 1,
+  "appearance": "dark",
+  "font": "JetBrainsMono Nerd Font",
+  "font_size": 14,
+  "font_weight": 400,
+  "theme": "nordic",
+  "telemetry": false,
+  "worktrees": {
+    "directory": "/storage/projects/.worktrees"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "place": "none",
+  "overlay": {
+    "width": 1,
+    "height": 1
+  },
+  "palette": [
+    {
+      "title": "Ir al agente urgente",
+      "command": "mod.open",
+      "args": {
+        "name": "urgent"
+      },
+      "words": "agent blocked done urgent"
+    }
+  ]
+}

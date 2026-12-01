@@ -1,0 +1,15 @@
+diff -ruN -x gpui-kit.d.ts -x herdr.d.ts -x jsconfig.json -x bin -x '.*' a/mods/better-tabs/mod.json b/mods/better-tabs/mod.json
+--- a/mods/better-tabs/mod.json	2026-11-30 23:16:10.247478928 -0800
++++ b/mods/better-tabs/mod.json	2026-11-30 22:19:37.601641946 -0800
+@@ -2,5 +2,10 @@
+   "$schema": "./mod.schema.json",
+   "version": "3.3.0",
+   "place": "none",
+-  "title": "Better Tabs"
++  "title": "Better Tabs",
++  "settings": {
++    "tabs": {
++      "auto_name": false
++    }
++  }
+ }

@@ -1,0 +1,39 @@
+diff -ruN -x gpui-kit.d.ts -x herdr.d.ts -x jsconfig.json -x bin -x '.*' a/layouts/traveler.json b/layouts/traveler.json
+--- a/layouts/traveler.json	2026-11-30 23:16:17.417626078 -0800
++++ b/layouts/traveler.json	2026-11-30 23:16:17.613629122 -0800
+@@ -146,13 +146,6 @@
+                       "content": {
+                         "mod": "changes"
+                       }
+-                    },
+-                    {
+-                      "id": "inbox",
+-                      "type": "block",
+-                      "content": {
+-                        "mod": "inbox"
+-                      }
+                     }
+                   ],
+                   "active": "files"
+@@ -198,5 +191,6 @@
+     16
+   ],
+   "theme": "traveler-dusk",
+-  "terminal_opacity": 0.6
+-}
+\ No newline at end of file
++  "terminal_opacity": 0.6,
++  "toast": "nordic-toast"
++}
+diff -ruN -x gpui-kit.d.ts -x herdr.d.ts -x jsconfig.json -x bin -x '.*' a/mods/traveler-tabs/main.js b/mods/traveler-tabs/main.js
+--- a/mods/traveler-tabs/main.js	2026-11-30 23:16:17.412298134 -0800
++++ b/mods/traveler-tabs/main.js	2026-11-30 23:06:40.024542314 -0800
+@@ -107,7 +107,7 @@
+       .child(button("tab-new", "+", () => openOverlay({ mod: "new-menu", kind: "popup", width: 250, height: 512 })))
+       .when(enabled.includes("files"), el => el.child(panelButton("files", "Files", "mods/traveler-tabs/art/files.png")))
+       .when(enabled.includes("changes"), el => el.child(panelButton("changes", "Changes", "mods/traveler-tabs/art/changes.png")))
+-      .child(panelButton("inbox", "Inbox", "mods/traveler-tabs/art/inbox.png"))
++      // Inbox panel left out on this install (its mod is macOS-only).
+       .when(w?.buttons, el => el.child(button("minimize", w.platform === "windows" ? svg("mods/traveler-tabs/win-min.svg").size(16) : "−", () => run("window.minimize")))
+         .child(button("maximize", w.platform === "windows" ? svg(`mods/traveler-tabs/${w.maximized ? "win-restore" : "win-max"}.svg`).size(16) : "□", () => run("window.maximize")))
+         .child(button("close-window", w.platform === "windows" ? svg("mods/traveler-tabs/win-close.svg").size(16) : svg("mods/pane/close.svg").size(13), () => run("window.close"))));

@@ -1,0 +1,21 @@
+{
+  "place": "none",
+  "title": "Sesiones",
+  "overlay": {
+    "kind": "popup",
+    "at": "top",
+    "offset": 40,
+    "width": 720,
+    "height": 0.7
+  },
+  "palette": [
+    {
+      "title": "Reanudar sesión de Claude…",
+      "command": "mod.open",
+      "args": {
+        "name": "sessions"
+      },
+      "words": "claude resume history historial sesiones"
+    }
+  ]
+}
